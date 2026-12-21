@@ -298,9 +298,11 @@
   // AI 智能体模块
   agents: {
     title: "AI 智能体",
-    openInClaudeDesktop: {
-      label: "在 Claude Desktop 中打开",
-      desc: "开启后，点击 Claude 会话将打开 Claude Desktop；关闭后在 VS Code 中打开项目。",
+    openWith: {
+      label: "打开会话方式",
+      desc: "点击 Claude 会话时打开的应用。",
+      vscode: "VS Code（项目）",
+      claudeDesktop: "Claude Desktop",
     },
     approveInIsland: {
       label: "在灵动岛中审批权限请求",

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Button, LinkButton } from "../../../components/ui/button";
 import { Block, Desc, Row } from "../../../components/ui/card";
+import { Select } from "../../../components/ui/form";
 import { Chip, Chips } from "../../../components/ui/text";
 import { providerAction, useProvider } from "../../../core/bridge";
 import { useT } from "../../../core/i18n";
 import { setSetting, useSetting } from "../../../core/settings";
 import { Toggle } from "../../../settings/components/Toggle";
-import { claudeSounds } from "../settings";
+import { claudeOpenWith, claudeSounds, type OpenWith } from "../settings";
 
 interface IntegrationState {
 	integration: { hooks: boolean; statusline: boolean; serverOk: boolean; permissions: boolean };
@@ -17,6 +18,7 @@ export function ClaudeSettings() {
 	return (
 		<>
 			<Integration />
+			<OpenWithRow />
 			<SoundRow kind="done" />
 			<SoundRow kind="permission" />
 		</>
@@ -77,6 +79,24 @@ function Integration() {
 }
 
 /** A sound on/off, the file it plays, a picker and a preview. */
+/** Which app a click on a session opens. */
+function OpenWithRow() {
+	const t = useT();
+	const app = useSetting(claudeOpenWith);
+	return (
+		<Row as="label" label={t(claudeOpenWith.label)} desc={claudeOpenWith.description && t(claudeOpenWith.description)}>
+			<Select<OpenWith>
+				value={app}
+				onChange={(v) => setSetting(claudeOpenWith, v)}
+				options={[
+					{ value: "vscode", label: t("agents.openWith.vscode") },
+					{ value: "claude-desktop", label: t("agents.openWith.claudeDesktop") },
+				]}
+			/>
+		</Row>
+	);
+}
+
 function SoundRow({ kind }: { kind: keyof typeof claudeSounds }) {
 	const t = useT();
 	const defs = claudeSounds[kind];

@@ -283,9 +283,11 @@
   // Módulo AI Agents
   agents: {
     title: "AI Agents",
-    openInClaudeDesktop: {
-      label: "Abrir no Claude Desktop",
-      desc: "Ligado: clicar numa sessão do Claude abre o Claude Desktop. Desligado: abre o projeto no VS Code.",
+    openWith: {
+      label: "Abrir sessão com",
+      desc: "App aberto ao clicar numa sessão do Claude.",
+      vscode: "VS Code (projeto)",
+      claudeDesktop: "Claude Desktop",
     },
     approveInIsland: {
       label: "Responder pedidos de permissão na ilha",

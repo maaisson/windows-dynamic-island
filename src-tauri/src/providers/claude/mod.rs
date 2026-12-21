@@ -302,8 +302,8 @@ pub fn handle_hook(payload: &Value) {
     }
 }
 
-/// Turned on: clicking a session opens Claude Desktop instead of VS Code.
-const OPEN_IN_DESKTOP_KEY: &str = "agents.openInClaudeDesktop";
+/// App a click on a session opens: `"vscode"` (default) or `"claude-desktop"`.
+const OPEN_WITH_KEY: &str = "agents.openWith";
 
 /// `vscode://file/C:/path/to/project`
 pub(crate) fn vscode_url(cwd: &str) -> String {
@@ -364,15 +364,15 @@ impl Provider for ClaudeProvider {
             .clone()
             .ok_or("claude provider not started")?;
         match action {
-            // Clicking a session opens Claude Desktop (setting
-            // `agents.openInClaudeDesktop`) or its project in VS Code.
+            // Clicking a session opens the app picked in `agents.openWith`:
+            // Claude Desktop, or its project in VS Code.
             "openProject" => {
                 let desktop = ctx
                     .hub
                     .app()
                     .state::<crate::settings::Settings>()
-                    .get(OPEN_IN_DESKTOP_KEY)
-                    .and_then(|v| v.as_bool())
+                    .get(OPEN_WITH_KEY)
+                    .and_then(|v| v.as_str().map(|s| s == "claude-desktop"))
                     .unwrap_or(false);
                 let cwd = payload.as_str().unwrap_or_default();
                 if desktop {

@@ -8,13 +8,6 @@ export const agentSettings = {
 		description: "agents.approveInIsland.desc",
 		default: true,
 	},
-	/** Read by the backend (`providers/claude/mod.rs`): a click opens Claude Desktop instead of VS Code. */
-	openInClaudeDesktop: {
-		key: "agents.openInClaudeDesktop",
-		label: "agents.openInClaudeDesktop.label",
-		description: "agents.openInClaudeDesktop.desc",
-		default: false,
-	},
 	peekOnWaiting: {
 		key: "agents.peekOnWaiting.label",
 		label: "agents.peekOnWaiting.label",
@@ -33,6 +26,16 @@ export const agentSettings = {
 		default: true,
 	},
 } satisfies Record<string, SettingDef>;
+
+export type OpenWith = "vscode" | "claude-desktop";
+
+/** App a click on a Claude session opens. Read by the backend (`providers/claude/mod.rs`); shown in `ClaudeSettings`. */
+export const claudeOpenWith: SettingDef<OpenWith> = {
+	key: "agents.openWith",
+	label: "agents.openWith.label",
+	description: "agents.openWith.desc",
+	default: "vscode",
+};
 
 /**
  * Sounds for a session that finished or asks for permission, with the audio

@@ -304,9 +304,11 @@
   // AI Agents module (agent-agnostic UI)
   agents: {
     title: "AI Agents",
-    openInClaudeDesktop: {
-      label: "Open in Claude Desktop",
-      desc: "On: clicking a Claude session opens Claude Desktop. Off: opens the project in VS Code.",
+    openWith: {
+      label: "Open session with",
+      desc: "App opened when you click a Claude session.",
+      vscode: "VS Code (project)",
+      claudeDesktop: "Claude Desktop",
     },
     approveInIsland: {
       label: "Answer permission requests in the island",
