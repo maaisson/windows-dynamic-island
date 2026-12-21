@@ -304,6 +304,10 @@
   // AI Agents module (agent-agnostic UI)
   agents: {
     title: "AI Agents",
+    openInClaudeDesktop: {
+      label: "Open in Claude Desktop",
+      desc: "On: clicking a Claude session opens Claude Desktop. Off: opens the project in VS Code.",
+    },
     approveInIsland: {
       label: "Answer permission requests in the island",
       desc: "Allow or deny what Claude Code asks for right in the island. Answering in the terminal or VS Code keeps working.",
@@ -340,7 +344,7 @@
 	  limitsReset: "Limits reset, you can use it again!"
     },
     now: "Now",
-    openProject: "Open in VS Code",
+    openProject: "Open session",
     // 7-day usage from the local transcripts
     usage: {
       today: "Today",

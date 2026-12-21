@@ -8,6 +8,13 @@ export const agentSettings = {
 		description: "agents.approveInIsland.desc",
 		default: true,
 	},
+	/** Read by the backend (`providers/claude/mod.rs`): a click opens Claude Desktop instead of VS Code. */
+	openInClaudeDesktop: {
+		key: "agents.openInClaudeDesktop",
+		label: "agents.openInClaudeDesktop.label",
+		description: "agents.openInClaudeDesktop.desc",
+		default: false,
+	},
 	peekOnWaiting: {
 		key: "agents.peekOnWaiting.label",
 		label: "agents.peekOnWaiting.label",

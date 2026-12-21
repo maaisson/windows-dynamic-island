@@ -27,6 +27,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use tauri::Manager;
 
 use super::{Provider, now_ms};
 use crate::hub::Hub;
@@ -301,6 +302,9 @@ pub fn handle_hook(payload: &Value) {
     }
 }
 
+/// Turned on: clicking a session opens Claude Desktop instead of VS Code.
+const OPEN_IN_DESKTOP_KEY: &str = "agents.openInClaudeDesktop";
+
 /// `vscode://file/C:/path/to/project`
 pub(crate) fn vscode_url(cwd: &str) -> String {
     let path = cwd.replace('\\', "/");
@@ -360,10 +364,20 @@ impl Provider for ClaudeProvider {
             .clone()
             .ok_or("claude provider not started")?;
         match action {
-            // Clicking a session opens its project in VS Code.
+            // Clicking a session opens Claude Desktop (setting
+            // `agents.openInClaudeDesktop`) or its project in VS Code.
             "openProject" => {
+                let desktop = ctx
+                    .hub
+                    .app()
+                    .state::<crate::settings::Settings>()
+                    .get(OPEN_IN_DESKTOP_KEY)
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false);
                 let cwd = payload.as_str().unwrap_or_default();
-                if !cwd.is_empty() {
+                if desktop {
+                    crate::settings::open_url("claude://");
+                } else if !cwd.is_empty() {
                     crate::settings::open_url(&vscode_url(cwd));
                 }
                 return Ok(Value::Null);

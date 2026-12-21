@@ -182,6 +182,8 @@ export type MessageKey =
 	| "hydration.snooze.desc"
 	| "hydration.snooze.action"
 	| "agents.title"
+	| "agents.openInClaudeDesktop.label"
+	| "agents.openInClaudeDesktop.desc"
 	| "agents.approveInIsland.label"
 	| "agents.approveInIsland.desc"
 	| "agents.permission.title"

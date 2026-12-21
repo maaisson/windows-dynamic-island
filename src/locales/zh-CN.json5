@@ -298,6 +298,10 @@
   // AI 智能体模块
   agents: {
     title: "AI 智能体",
+    openInClaudeDesktop: {
+      label: "在 Claude Desktop 中打开",
+      desc: "开启后，点击 Claude 会话将打开 Claude Desktop；关闭后在 VS Code 中打开项目。",
+    },
     approveInIsland: {
       label: "在灵动岛中审批权限请求",
       desc: "直接在灵动岛中允许或拒绝 Claude Code 请求的权限。终端或 VS Code 中的审批同样继续有效。",
@@ -334,7 +338,7 @@
       limitsReset: "限额已重置，可以继续使用！",
     },
     now: "刚刚",
-    openProject: "在 VS Code 中打开",
+    openProject: "打开会话",
     // 本地转录记录中的 7 天使用情况
     usage: {
       today: "今天",
