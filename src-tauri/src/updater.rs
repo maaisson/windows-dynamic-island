@@ -93,7 +93,9 @@ fn parse_mode(value: Option<&str>) -> Mode {
         Some("download") => Mode::Download,
         Some("notify") => Mode::Notify,
         Some("off") => Mode::Off,
-        _ => Mode::Auto,
+        Some("auto") => Mode::Auto,
+        // Fork default: this build must not replace itself with the upstream release.
+        _ => Mode::Notify,
     }
 }
 
@@ -354,9 +356,9 @@ mod tests {
 
     #[test]
     fn mode_defaults_to_auto() {
-        assert_eq!(parse_mode(None), Mode::Auto);
+        assert_eq!(parse_mode(None), Mode::Notify);
         assert_eq!(parse_mode(Some("auto")), Mode::Auto);
-        assert_eq!(parse_mode(Some("something-newer")), Mode::Auto);
+        assert_eq!(parse_mode(Some("something-newer")), Mode::Notify);
         assert_eq!(parse_mode(Some("download")), Mode::Download);
         assert_eq!(parse_mode(Some("notify")), Mode::Notify);
         assert_eq!(parse_mode(Some("off")), Mode::Off);

@@ -33,7 +33,8 @@ export const updateMode: SettingDef<UpdateMode> = {
 	key: "updates.mode",
 	label: "settings.about.mode.label",
 	description: "settings.about.mode.desc",
-	default: "auto",
+	// Fork default: this build must not replace itself with the upstream release.
+	default: "notify",
 };
 
 /** Install by itself, download and ask, only tell, or never look. */
