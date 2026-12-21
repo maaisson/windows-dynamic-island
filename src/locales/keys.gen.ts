@@ -116,6 +116,8 @@ export type MessageKey =
 	| "music.nothingPlaying"
 	| "music.autoExpand.label"
 	| "music.autoExpand.desc"
+	| "music.showTitle.label"
+	| "music.showTitle.desc"
 	| "music.visualizer.label"
 	| "music.visualizer.desc"
 	| "music.video.label"

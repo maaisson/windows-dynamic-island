@@ -6,7 +6,8 @@ import { Artwork } from "./Artwork";
 import { Visualizer } from "./Visualizer";
 
 /** Left slot of the compact pill: artwork + title over a dimmed artist line. */
-export function MusicCompactLeft({ music }: { music: MusicState }) {
+export function MusicCompactLeft({ music, showTitle = true }: { music: MusicState; showTitle?: boolean }) {
+	if (!showTitle) return <Artwork src={music.thumbnail} size={24} radius={7} trackKey={music.title} />;
 	return (
 		<>
 			<Artwork src={music.thumbnail} size={24} radius={7} trackKey={music.title} />
@@ -40,7 +41,7 @@ export function MusicCompactRight({
 	const position = useLivePosition(music);
 	return (
 		<>
-			<span className={cn("text-[12px] font-semibold text-text-dim tabular-nums", !music.playing && "text-text-faint")}>
+			<span className={cn("text-[10.5px] font-semibold text-text-dim tabular-nums", !music.playing && "text-text-faint")}>
 				{formatTime(position)}
 			</span>
 			{showVisualizer && <Visualizer playing={music.playing} color={accent} />}

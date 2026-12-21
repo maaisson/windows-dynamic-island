@@ -7,6 +7,13 @@ export const musicSettings = {
 		description: "music.autoExpand.desc",
 		default: false,
 	},
+	// Off: the compact pill keeps the artwork, time and visualizer, without title/artist.
+	showTitle: {
+		key: "music.showTitle.label",
+		label: "music.showTitle.label",
+		description: "music.showTitle.desc",
+		default: true,
+	},
 	visualizer: {
 		key: "music.visualizer.label",
 		label: "music.visualizer.label",

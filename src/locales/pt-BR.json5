@@ -191,6 +191,10 @@
       label: "Expandir ao trocar de música",
       desc: "Mostra a capa e o título por alguns segundos quando uma nova faixa começa.",
     },
+    showTitle: {
+      label: "Mostrar nome da música",
+      desc: "Desligado: a ilha mostra só a capa, o tempo e as barras enquanto toca.",
+    },
     visualizer: {
       label: "Visualizador de áudio",
       desc: "Barras animadas no ritmo da música.",

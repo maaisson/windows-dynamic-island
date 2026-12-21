@@ -209,6 +209,10 @@
       label: "Expand on track change",
       desc: "Shows the artwork and title for a few seconds when a new track starts.",
     },
+    showTitle: {
+      label: "Show track name",
+      desc: "Off: the island shows only the artwork, time and bars while playing.",
+    },
     visualizer: {
       label: "Audio visualizer",
       desc: "Animated bars that follow the music.",

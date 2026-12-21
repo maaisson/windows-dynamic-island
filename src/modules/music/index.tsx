@@ -25,15 +25,16 @@ export const musicModule: IslandModule = {
 		const accent = useAccentColor(music?.thumbnail);
 		const autoExpand = useSetting(musicSettings.autoExpand);
 		const showVisualizer = useSetting(musicSettings.visualizer);
+		const showTitle = useSetting(musicSettings.showTitle);
 
 		return {
 			active,
 			priority: music?.playing ? 50 : 10,
 			icon: <Artwork src={music?.thumbnail} size={22} radius={11} />,
 			compact: music && {
-				left: <MusicCompactLeft music={music} />,
+				left: <MusicCompactLeft music={music} showTitle={showTitle} />,
 				right: <MusicCompactRight music={music} accent={accent} showVisualizer={showVisualizer} />,
-				width: 340,
+				width: showTitle ? 340 : 200,
 			},
 			expanded: <MusicPanel music={music} accent={accent} showVisualizer={showVisualizer} />,
 			expandedSize: { width: 560, height: 176 },
